@@ -1,3 +1,4 @@
+import { projectOtlpTraceView } from "./otlpTraceView.js";
 import { projectArtifactFamilyClusteringView } from "./artifactFamilyClusteringView.js";
 import { projectEvtxArchiveView } from "./evtxArchiveView.js";
 import { projectWebSourceLocationView } from "./webSourceLocationView.js";
@@ -208,6 +209,7 @@ const retainParsed = <Value>(
 };
 
 const retainedViewProjectors = new Map<string, RetainedViewProjector>([
+  retain("inspect_otlp_trace", projectOtlpTraceView),
   retainParsed(
     "inspect_byte_entropy",
     byteEntropySchema,
